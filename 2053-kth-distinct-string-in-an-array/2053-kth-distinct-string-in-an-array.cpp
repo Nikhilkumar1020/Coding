@@ -1,0 +1,19 @@
+class Solution {
+public:
+    string kthDistinct(vector<string>& arr, int k) {
+        unordered_map<string, int> freq;
+        freq.reserve(arr.size());
+        
+        for (const string& s : arr) {
+            freq[s]++;
+        }
+        
+        for (const string& s : arr) {
+            if (freq[s] == 1 && --k == 0) {
+                return s;
+            }
+        }
+        
+        return "";
+    }
+};
